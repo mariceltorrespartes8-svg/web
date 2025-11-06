@@ -1,0 +1,323 @@
+/* Variables para fácil personalización de colores */
+:root {
+    --color-primary: #FF5733; /* Naranja o Rojo Vibrante */
+    --color-secondary: #0A0A0A; /* Negro intenso para el fondo */
+    --color-text: #F0F0F0; /* Blanco o gris claro para el texto */
+    --color-light: #FFFFFF; /* Blanco puro */
+    --font-heading: 'Arial Black', sans-serif;
+    --font-body: 'Helvetica', sans-serif;
+}
+
+/* **Estilos Globales y Reset Básico** */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-light);
+    transition: color 0.3s;
+}
+
+/* **1. Encabezado (Header) y NAVEGACIÓN con Color Mantenido** */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 2px solid var(--color-primary); 
+    position: sticky;
+    top: 0;
+    background-color: var(--color-secondary);
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 1.8em;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links li a {
+    padding: 5px 10px;
+    transition: color 0.3s, background-color 0.3s, border-radius 0.3s;
+    font-weight: 600; /* Aseguramos que sea negrita */
+}
+
+/* **COLOR CLAVE: Inicio y Colección siempre con el color primario** */
+.nav-links .nav-link-item {
+    color: var(--color-primary); 
+}
+
+/* Hover de Inicio y Colección: se invierten los colores para el efecto ELITE */
+.nav-links .nav-link-item:hover {
+    color: var(--color-light); /* Texto blanco */
+    background-color: var(--color-primary); /* Fondo Naranja/Rojo */
+    border-radius: 5px;
+}
+
+/* Hover de Ofertas y Contacto: pasan a ser del color primario */
+.nav-links li a:not(.nav-link-item) {
+    color: var(--color-text); /* Color inicial de los otros enlaces */
+}
+.nav-links li a:not(.nav-link-item):hover {
+    color: var(--color-primary); /* Se vuelven vibrantes al pasar el ratón */
+    background-color: transparent;
+}
+
+
+/* **2. Sección de Héroe** */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    min-height: 80vh; 
+    padding: 0 5%;
+    background: radial-gradient(circle at top right, rgba(255, 87, 51, 0.1), transparent); 
+    overflow: hidden; 
+}
+
+.hero-content {
+    max-width: 40%;
+    z-index: 2;
+}
+
+.hero-content h2 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    font-family: var(--font-heading);
+    line-height: 1.1;
+}
+
+.hero-image {
+    max-width: 50%;
+    height: auto;
+    transform: rotate(-10deg) scale(1.1); 
+    opacity: 0.9;
+    filter: drop-shadow(0 20px 20px rgba(255, 87, 51, 0.4)); 
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    padding: 12px 30px;
+    margin-top: 20px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #E04D2D; 
+}
+
+/* **3. NUEVA SECCIÓN: PRESENTACIÓN DE MARCA (Bloques de 2 imágenes)** */
+.brand-showcase {
+    padding: 60px 5%;
+    text-align: center;
+    background-color: #050505; 
+}
+
+.brand-showcase h3 {
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--color-light);
+}
+
+.brand-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.brand-block {
+    flex: 1; 
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    transition: transform 0.5s;
+}
+
+.brand-block:hover {
+    transform: translateY(-5px);
+}
+
+.brand-block img {
+    width: 100%;
+    height: 400px; 
+    object-fit: cover; 
+    display: block;
+    filter: brightness(0.8); 
+    transition: filter 0.5s;
+}
+
+.brand-block:hover img {
+    filter: brightness(1.0); 
+}
+
+.block-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 20px;
+    width: 100%;
+    text-align: left;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); 
+}
+
+.block-info h4 {
+    color: var(--color-primary); /* Manteniendo el color primario en títulos de sección */
+    font-size: 1.5em;
+}
+
+/* **4. NUEVA SECCIÓN: MINI-GALERÍA DE VISTAS (3 imágenes pequeñas)** */
+.mini-gallery-vistas {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.mini-gallery-vistas h3 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: var(--color-primary); /* Manteniendo el color primario en el título */
+}
+
+.vistas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    max-width: 1000px; 
+    margin: 0 auto;
+}
+
+.vista-item {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    filter: grayscale(10%); 
+    cursor: pointer;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.vista-item:hover {
+    filter: grayscale(0%); 
+    transform: scale(1.05);
+}
+
+
+/* **5. GALERÍA DE PRODUCTOS (se mantiene)** */
+.product-gallery {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.product-gallery h3 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: var(--color-primary); /* Manteniendo el color primario en el título */
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+}
+
+.product-card {
+    background-color: #1A1A1A; 
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-10px) scale(1.02); 
+    box-shadow: 0 15px 30px rgba(255, 87, 51, 0.3);
+}
+
+.product-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover; 
+    display: block;
+}
+
+.card-details {
+    padding: 20px;
+    text-align: left;
+}
+
+.card-details h4 {
+    color: var(--color-light);
+    margin-bottom: 5px;
+}
+
+.price {
+    color: var(--color-primary); /* Manteniendo el color primario en el precio */
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.btn-secondary {
+    display: block;
+    text-align: center;
+    border: 2px solid var(--color-light);
+    color: var(--color-light);
+    padding: 10px;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary); /* Manteniendo el color primario en el hover */
+    border-color: var(--color-primary);
+    color: var(--color-light);
+}
+
+
+/* **6. Pie de Página y Responsividad (Se mantienen)** */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #000000;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+    .brand-grid {
+        flex-direction: column; 
+    }
+
+    .brand-block img {
+        height: 300px; 
+    }
+    
+    .vistas-grid {
+        grid-template-columns: 1fr; 
+    }
+}
